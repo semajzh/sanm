@@ -1142,7 +1142,7 @@ bool Item::getItem(int id, Item& item)
         item.i[1] = 63+0.88*45;
         item.i[2] = 89+1.42*45;
         item.i[3] = 90+2.42*45;
-        item.methods[0] = 3090124; //70%:3*k0+7(j7)(*4)(2),-3*80
+        item.methods[0] = 3090124; //70%:3*l0-5(j7)(*4)(2),4/4:3*k0+20(j7)(1),-3*80
         item.strategys[0] = 309011; //f3:j7+8(i0)
     } break;
 
