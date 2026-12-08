@@ -996,7 +996,7 @@ bool Item::getItem(int id, Item& item)
         item.i[1] =  87 + 1.89 * 45;
         item.i[2] = 107 + 2.08 * 45;
         item.i[3] =  34 + 1.52 * 45;
-        item.methods[0] = 3010921; //r1234:f3,25%(i2),acted:buff102(1);r4:i2+40;r4,-f3:buff4(2)
+        item.methods[0] = 3010921; //r1234:f3,25%(i2),acted:buff102(1);r4,f3:i2+40(to end);r4,-f3:buff4(2)
         item.strategys[0] = 301091; //r1,-f2:buff4(2);f3,acted,buff4:p-8
     } break;
 

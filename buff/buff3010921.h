@@ -17,8 +17,17 @@ public:
     Buff30109212() {}
     Buff30109212(int s, int d, int m) : BuffR(s, d, m) { id = 30109212; }
     virtual ~Buff30109212() {}
-    virtual void exit(Ground* ground);
     virtual void run(Ground* ground);
+};
+
+class Buff30109213 : public BuffR
+{
+public:
+    Buff30109213() {}
+    Buff30109213(int s, int d, int m) : BuffR(s, d, m) { id = 30109213; }
+    virtual ~Buff30109213() {}
+    virtual void enter(Ground* ground);
+    virtual void exit(Ground* ground);
 
 private:
     float i2 = 0.0f;
