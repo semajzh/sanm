@@ -10,7 +10,8 @@ public:
     virtual ~Buff210011() {}
 
     virtual void run(Ground* ) {}
-    float run(Ground* , int );
+    float run(Ground* ground, int obj);
+    void run(Ground* ground, int obj, int count);
 
 private:
     int check023(Ground* ground, int obj);

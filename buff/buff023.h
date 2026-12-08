@@ -16,6 +16,7 @@ public:
     inline int num() { return count; }
 
 private:
+    bool check210011(Ground* ground, int count);
     bool check2100121(Ground* ground, int obj);
     int count = 0;
 };

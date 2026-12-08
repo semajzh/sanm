@@ -820,7 +820,7 @@ bool Item::getItem(int id, Item& item)
         item.i[2] = 102 + 2.16 * 45;
         item.i[3] =  56 + 1.63 * 45;
         item.methods[0] = 2100121; //f3,buff2,-f1:-60br;30%(i0):buff6(2);actbuff6:kg;kg:j11+3(*15);kg=9/15,f6:buff6act
-        item.strategys[0] = 210011; //atker.buff23count:-5(byix),self;g1=0:team*0.5
+        item.strategys[0] = 210011; //enemy.buff23exit:50%(i0):buff2(1);g1=0:-5,atker.buff23count*-3
     } break;
 
     case 21601: {
