@@ -24,7 +24,7 @@ int Method0011721::run(Ground* ground, Item* item1)
     for (int obj : objs)
     {
         QSharedPointer<Buff> buff = QSharedPointer<Buff>(new Buff0011721(item1->g[0], obj, id));
-        Ground::addBuff(ground, ground->buff[3][obj], buff);
+        Ground::addBuff(ground, ground->buff[5][obj], buff);
     }
 
     return 1;

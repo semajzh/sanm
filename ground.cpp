@@ -195,7 +195,7 @@ static bool check418011(Ground* ground, int obj, int n);
 
 // method
 static bool check0010320(Ground* ground, int obj1, int obj2, float point);
-static bool check0011721(Ground* ground, int obj, float& point);
+static bool check0011721(Ground* ground, int obj);
 static bool check0012620(Ground* ground, int obj);
 static bool check0013221(Ground* ground, int obj);
 static bool check0014120(Ground* ground, int obj);
@@ -969,6 +969,10 @@ int act(Ground* ground, Item* item1, Item* item2, int method, float& point, int 
         check3180221(ground, item2->g[0]);
     }
     check0180121(ground, item2->g[0]);
+    if (bj02 > 0)
+    {
+        check0011721(ground, item1->g[0]);
+    }
 
 #ifdef CCZ
     check500005(ground, item1->g[0], item2->g[0]);
@@ -1027,13 +1031,11 @@ int Ground::actbr(Ground* ground, Item* item1, Item* item2, int method, float po
 #endif
 //    f = (f < 0) ? 1.0f : f;
     j0 += item1->j[0];
-    float j1 = 0.0f;
-    j0 = check0011721(ground, item1->g[0], j1) ? 100 : j0;
     j0 = check1010721(ground, item1->g[0], method) ? 100 : j0;
     bool b4110220 = check4110220(ground, item1->g[0], item2->g[0]);
     j0 = b4110220 ? 100 : j0;
     bool bj0 = (qrand() % 100 + 1 > 100 - j0);
-    f *= bj0 ? ((j1 + item1->j[1])/100) : 1;
+    f *= bj0 ? (item1->j[1]/100) : 1;
     f *= point / 100;
     float k = 1.0f;
     k += item1->k[0]/100;
@@ -1139,11 +1141,9 @@ int Ground::actml(Ground* ground, Item* item1, Item* item2, int method, float po
 #endif
     f = (f < 0) ? 1.0f : f;
     j2 += item1->j[2];
-    float j3 = 0.0f;
-    j2 = check0011721(ground, item1->g[0], j3) ? 100 : j2;
     j2 = check1010721(ground, item1->g[0], method) ? 100 : j2;
     bool bj2 = (qrand() % 100 + 1 <= 100 - j2) ? false : true;
-    f *= bj2 ? ((j3 + item1->j[3])/100) : 1;
+    f *= bj2 ? (item1->j[3]/100) : 1;
     f *= point / 100;
     float k = 1.0f;
     k += item1->k[0]/100;
@@ -2418,14 +2418,15 @@ bool check0010320(Ground* ground, int obj1, int obj2, float point)
     return true;
 }
 
-bool check0011721(Ground *ground, int obj, float& point)
+bool check0011721(Ground *ground, int obj)
 {
     for (QSharedPointer<Buff> pbuff : ground->buff[3][obj])
     {
-        if (pbuff->id == 11721)
+        if (pbuff->id == 117212)
         {
-            QSharedPointer<Buff0011721> buff = qSharedPointerCast<Buff0011721>(pbuff);
-            return buff->run(ground, point);
+            QSharedPointer<Buff00117212> buff = qSharedPointerCast<Buff00117212>(pbuff);
+            buff->run(ground);
+            return true;
         }
     }
     return false;
