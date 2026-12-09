@@ -3195,7 +3195,7 @@ bool check2010520(Ground* ground, int obj1, int obj2)
 
 bool check2020222(Ground* ground, int obj1, int obj2, int method)
 {
-    if (method == 2223 || method == 3332 || method == 3332)
+    if (method == 2223 || method == 3332 || method == 2020222)
     {
         return false;
     }
@@ -3207,7 +3207,16 @@ bool check2020222(Ground* ground, int obj1, int obj2, int method)
             QSharedPointer<Buff2020222> buff = qSharedPointerCast<Buff2020222>(buffs.at(i));
             buffs.remove(i);
             buff->run(ground, obj1);
-            buff->exit(ground);
+            if (buff->num() > 0
+                    && ground->m_group[obj2/10].m_item[obj2%10].h[0] > 0
+                    && ground->m_group[buff->src/10].m_item[buff->src%10].h[0] > 0)
+            {
+                ground->buff[3][obj2].append(buff);
+            }
+            else
+            {
+                buff->exit(ground);
+            }
             check202022(ground, buff->src, obj2);
             return true;
         }

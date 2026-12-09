@@ -5,24 +5,27 @@
 void Buff2020222::enter(Ground* ground)
 {
     Logger::H().printbuffenter(ground, src, des, this);
+	++count;
     Ground::exenter(ground, src, des, id);
 }
 
 void Buff2020222::exit(Ground* ground)
 {
     Logger::H().printbuffexit(ground, src, des, this);
+	count = 0;
     Ground::exexit(ground, src, des, id);
 }
 
 void Buff2020222::update(Ground* ground, QSharedPointer<Buff> )
 {
     Logger::H().printbuffupdate(ground, src, des, this);
+    ++count;
     Ground::exupdate(ground, src, des, id);
 }
 
 void Buff2020222::run(Ground* ground, int obj)
 {
-    if (count-- < 1)
+    if (count-- <= 0)
     {
         return;
     }

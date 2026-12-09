@@ -14,9 +14,10 @@ public:
     virtual void update(Ground* , QSharedPointer<Buff> );
     virtual void run(Ground* ) {}
     void run(Ground* , int );
+    inline int num() { return count; }
 
 private:
-    int count = 1;
+    int count = 0;
 };
 
 #endif // BUFF2020222_H
