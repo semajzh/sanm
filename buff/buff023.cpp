@@ -16,9 +16,10 @@ void Buff023::enter(Ground* ground)
 void Buff023::exit(Ground* ground)
 {
     Logger::H().printbuffexit(ground, src, des, this);
+    int n = count;
     count = 0;
     Ground::exexit(ground, src, des, id);
-    check210011(ground, count);
+    check210011(ground, n);
 }
 
 void Buff023::update(Ground* ground, QSharedPointer<Buff> buff)
