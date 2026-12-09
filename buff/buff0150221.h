@@ -57,6 +57,6 @@ public:
     virtual void exit(Ground* ground);
 
 private:
-    float k2 = 0.0f;
+    float k0 = 0.0f;
 };
 #endif // BUFF0150221_H
