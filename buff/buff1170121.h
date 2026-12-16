@@ -41,11 +41,11 @@ private:
     QVector<float> k2;
 };
 
-class Buff11701213 : public BuffR
+class Buff11701213 : public BuffC
 {
 public:
     Buff11701213() {}
-    Buff11701213(int s, int d, int m) : BuffR(s, d, m) { id = 11701213; }
+    Buff11701213(int s, int d, int m) : BuffC(s, d, m, 1) { id = 11701213; }
     virtual ~Buff11701213() {}
 
     virtual void enter(Ground* ground);

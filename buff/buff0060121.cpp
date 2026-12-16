@@ -21,11 +21,11 @@ void Buff00601211::exit(Ground* ground)
 void Buff00601212::exit(Ground* ground)
 {
     Logger::H().printbuffexit(ground, src, des, this);
-    if (objk2 > 0)
+    if (objk2 >= 0)
     {
         ground->m_group[objk2/10].m_item[objk2%10].k[2] -= k2;
     }
-    if (objl2 > 0)
+    if (objl2 >= 0)
     {
         ground->m_group[objl2/10].m_item[objl2%10].l[2] -= l2;
     }

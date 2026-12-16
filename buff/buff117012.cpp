@@ -22,5 +22,5 @@ void Buff117012::run(Ground* ground, int )
         return;
     }
     QSharedPointer<Buff> buff = QSharedPointer<Buff>(new Buff11701213(src, des, method));
-    Ground::addBuff(ground, ground->buff[3][des], buff);
+    Ground::addBuff(ground, ground->buff[6][des], buff);
 }

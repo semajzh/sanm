@@ -56,8 +56,25 @@ void State223::buff4(Ground* ground)
             continue;
         }
         Ground::checkbuff(ground, 4, current, [](Ground* ground, QSharedPointer<Buff> buff) {
-            buff->run(ground);
+            if (buff->id != 1801212)
+            {
+                buff->run(ground);
+            }
         });
+    }
+    for (int current : ground->m_sort)
+    {
+        if (ground->m_group[current/10].m_item[current%10].h[0] <= 0)
+        {
+            continue;
+        }
+        for (const auto& buff : ground->buff[4].value(current))
+        {
+            if (buff->id == 1801212)
+            {
+                buff->run(ground);
+            }
+        }
     }
 #endif
 }

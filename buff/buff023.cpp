@@ -46,7 +46,7 @@ void Buff023::run(Ground* ground)
 
 bool Buff023::check210011(Ground* ground, int count)
 {
-    if (count <= 0)
+    if (count <= 0 || ground->m_group[des/10].m_item[des%10].h[0] <= 0)
     {
         return false;
     }
