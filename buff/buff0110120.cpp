@@ -6,7 +6,7 @@ void Buff0110120::enter(Ground* ground)
 {
     Logger::H().printbuffenter(ground, src, des, this);
     float point1 = Ground::pointbystar(ground, 15, src, method);
-    j13 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].j[9], 100);
+    j13 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].j[9] * 5.0f, 2.6f);
     ground->m_group[des/10].m_item[des%10].j[13] += j13;
 }
 

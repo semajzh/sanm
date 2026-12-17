@@ -21,8 +21,8 @@ void Buff01002202::enter(Ground* ground)
     if (++count <= 3)
     {
         float point1 = Ground::pointbystar(ground, 50, src, method);
-        float ii0 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[1]);
-        float ii1 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[2]);
+        float ii0 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[1], 1.68f);
+        float ii1 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[2], 1.68f);
         ii0 = Ground::addin(ground, des, 0, -ii0);
         ii1 = Ground::addin(ground, des, 1, -ii1);
         i0 += ii0;
@@ -47,8 +47,8 @@ void Buff01002202::update(Ground* ground, QSharedPointer<Buff> )
     if (++count <= 3)
     {
         float point1 = Ground::pointbystar(ground, 50, src, method);
-        float ii0 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[1]);
-        float ii1 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[2]);
+        float ii0 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[1], 1.68f);
+        float ii1 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[2], 1.68f);
         ii0 = Ground::addin(ground, des, 0, -ii0);
         ii1 = Ground::addin(ground, des, 1, -ii1);
         i0 += ii0;

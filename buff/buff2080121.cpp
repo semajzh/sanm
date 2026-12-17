@@ -10,7 +10,7 @@ void Buff20801211::enter(Ground* ground)
     // 10 (342.58) = 15.03
     // 10 (356.94) = 15.29
     // 10 (375.95) = 15.63
-    l2 = point1 + ground->m_group[src/10].m_item[src%10].i[1] / 67;
+    l2 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[1], 1.8367f); //T.B.D
     l2 = (src == des) ? l2 * 1.3 : l2;
     ground->m_group[des/10].m_item[des%10].l[2] -= l2;
 }

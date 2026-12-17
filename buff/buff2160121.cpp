@@ -36,7 +36,7 @@ bool Buff21601211::run(Ground* ground, int& obj)
 
 void Buff21601212::run(Ground* ground)
 {
-    float jl = Ground::addbyix(ground, 50, meta, 10000);
+    float jl = Ground::addbyix(ground, 50, meta / 20.0f, 2.6f);
     int count = (qrand() % 100 + 1 <= 100 - jl) ? 1 : 2;
 
     QVector<int> objs;

@@ -9,7 +9,7 @@ void Buff0100320::run(Ground* ground, int m)
         return;
     }
     float point1 = Ground::pointbystar(ground, 60, src, method);
-    float jl = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[1], 955);
+    float jl = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[1], 1.4f);
     if (qrand() % 100 + 1 <= 100 - jl)
     {
         return;

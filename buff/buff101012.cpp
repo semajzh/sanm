@@ -21,7 +21,7 @@ void Buff101012::run(Ground* ground)
 void Buff1010122::enter(Ground* ground)
 {
     Logger::H().printbuffexit(ground, src, des, this);
-    float point = Ground::addbyix(ground, 8, ground->m_group[src/10].m_item[src%10].i[1]);
+    float point = Ground::addbyix(ground, 8, ground->m_group[src/10].m_item[src%10].i[1], 2.0f);
     int index = getMaxiIndex(ground, des);
     if (index >= 0)
     {
@@ -42,7 +42,7 @@ void Buff1010122::exit(Ground* ground)
 void Buff1010122::update(Ground* ground, QSharedPointer<Buff> )
 {
     Logger::H().printbuffupdate(ground, src, des, this);
-    float point = Ground::addbyix(ground, 8, ground->m_group[src/10].m_item[src%10].i[1]);
+    float point = Ground::addbyix(ground, 8, ground->m_group[src/10].m_item[src%10].i[1], 2.0f);
     int index = getMaxiIndex(ground, des);
     if (index >= 0)
     {

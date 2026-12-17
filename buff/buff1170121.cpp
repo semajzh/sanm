@@ -13,14 +13,14 @@ void Buff1170121::enter(Ground* ground)
     Item& item2 = ground->m_group[des/10].m_item[des%10];
 
     float point1 = Ground::pointbystar(ground, 12, src, method);
-    float point2 = Ground::addbyix(ground, point1, item1.i[2]);
+    float point2 = Ground::addbyix(ground, point1, item1.i[2], 3.0f);
     i0 = item1.i[0] * point2 / 100;
     i1 = item1.i[1] * point2 / 100;
     Ground::addin(ground, des, 0, i0);
     Ground::addin(ground, des, 1, i1);
 
     float point3 = Ground::pointbystar(ground, 10, src, method);
-    float point4 = Ground::addbyix(ground, point3, item1.i[2]);
+    float point4 = Ground::addbyix(ground, point3, item1.i[2], 2.2f);
     l13 = Ground::addln(ground, des, 13, -point4);
     item2.l[13] += l13;
 }
@@ -164,7 +164,7 @@ void Buff11701213::enter(Ground* ground)
         return;
     }
     float point1 = Ground::pointbystar(ground, 10, src, method);
-    float point2 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[2]);
+    float point2 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[2], 2.6f);
     float point3 = Ground::addjn(ground, des, 13, point2);
     float point4 = Ground::addjn(ground, des, 14, point2);
     j13.push_back(point3);
@@ -191,7 +191,7 @@ void Buff11701213::update(Ground* ground, QSharedPointer<Buff> )
         return;
     }
     float point1 = Ground::pointbystar(ground, 10, src, method);
-    float point2 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[2]);
+    float point2 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[2], 2.6f);
     float point3 = Ground::addjn(ground, des, 13, point2);
     float point4 = Ground::addjn(ground, des, 14, point2);
     j13.push_back(point3);

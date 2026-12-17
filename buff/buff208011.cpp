@@ -10,7 +10,7 @@ void Buff208011::enter(Ground* ground)
         QVector<int> objs = Ground::selectObjN(ground, des, 0x13);
         for (int obj : objs)
         {
-            k0[obj%10] = Ground::addkn(ground, obj, 0, 3 + ground->m_group[src/10].m_item[src%10].i[1] / 200); //422.36,5.02-3
+            k0[obj%10] = Ground::addkn(ground, obj, 0, Ground::addbyix(ground, 3, ground->m_group[src/10].m_item[src%10].i[1], 2.0f)); //422.36,5.02-3
             ground->m_group[obj/10].m_item[obj%10].k[0] += k0[obj%10];
         }
     }
@@ -20,7 +20,7 @@ void Buff208011::enter(Ground* ground)
         QVector<int> objs = Ground::selectObjN(ground, des, 0x13);
         for (int obj : objs)
         {
-            l0[obj%10] = Ground::addln(ground, obj, 0, -3 - ground->m_group[src/10].m_item[src%10].i[1] / 200); //422.36,5.02-3
+            l0[obj%10] = Ground::addln(ground, obj, 0, -Ground::addbyix(ground, 3, ground->m_group[src/10].m_item[src%10].i[1], 2.0f)); //422.36,5.02-3
             ground->m_group[obj/10].m_item[obj%10].l[0] += l0[obj%10];
         }
     }

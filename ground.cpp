@@ -1245,7 +1245,15 @@ int Ground::acttb(Ground* ground, Item* item1, Item* item2, int method, float ix
     }
     else
     {
-        f = 0.0016f * f * f + 0.1424 * f + 279.42f;
+        if (method == 2050121)
+        {
+//            f = 0.0016f * f * f + 0.1424 * f + 279.42f;
+            f = 360.0f + ix * ix / 613.0f;
+        }
+        else
+        {
+            f = 0.0016f * f * f + 0.1424 * f + 279.42f;
+        }
         f *= 1 + point/100;
     }
     f *= 1 + item2->l[9]/100;
@@ -3944,11 +3952,13 @@ float Ground::addln(Ground* ground, int obj, int n, float point)
     return point;
 }
 
-float Ground::addbyix(Ground* , float base, float ix, float d)
+float Ground::addbyix(Ground* , float base, float ix, float k)
 {
 //    return std::pow(base, 1 + ix/1000);
 //    return base * std::pow(1.0014, ix);
-    return base * (1 + ix / d);
+//    return base * (1 + ix / k);
+    const float growth = ix * (2820.0f - ix) / 3000000.0f;
+    return base * (1.0f + k * growth);
 }
 
 float Ground::pointbystar(Ground* ground, float base, int obj, int method, int op)

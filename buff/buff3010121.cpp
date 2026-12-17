@@ -11,9 +11,9 @@ void Buff3010121::enter(Ground* ground)
     float point3 = Ground::pointbystar(ground, 5, src, method);
 
     float maxi = Ground::getMaxi(ground, src);
-    point1 = Ground::addbyix(ground, point1, maxi, 900);
-    point2 = Ground::addbyix(ground, point2, maxi, 900);
-    point3 = Ground::addbyix(ground, point3, maxi, 900);
+    point1 = Ground::addbyix(ground, point1, maxi, 1.4f);
+    point2 = Ground::addbyix(ground, point2, maxi, 1.4f);
+    point3 = Ground::addbyix(ground, point3, maxi, 1.4f);
 
     j4 = meta * point1;
     j7 = (2 - meta) * point2;

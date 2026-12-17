@@ -14,7 +14,7 @@ bool Buff0170121::run(Ground* ground, float& point)
         return false;
     }
     float point1 = Ground::pointbystar(ground, 20, src, method);
-    float point2 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[1]);
+    float point2 = Ground::addbyix(ground, point1, ground->m_group[src/10].m_item[src%10].i[1], 2.2f);
     point *= 1 - point2/100;
     return true;
 }
