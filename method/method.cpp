@@ -268,6 +268,7 @@
 #include "method4130122.h"
 #include "method4130220.h"
 #include "method4180121.h"
+#include "method4190124.h"
 // insert item include 4
 #ifdef CCZ
 #include "method5000120.h"
@@ -1606,6 +1607,11 @@ QSharedPointer<Method> Method::getMethod(int id)
         unsigned char ch[] = {0xe5, 0xa4, 0xaa, 0xe5, 0xb9, 0xb3, 0xe6, 0x8e, 0x88, 0xe9, 0x81, 0x93};
         Logger::H().printname(ch, sizeof(ch), id);
         method = QSharedPointer<Method4180121>::create();
+    } break;
+    case 4190124: {
+        unsigned char ch[] = {0xe9, 0x9b, 0x81, 0xe9, 0x97, 0xa8, 0xe9, 0x80, 0x90, 0xe7, 0x8c, 0x8e};
+        Logger::H().printname(ch, sizeof(ch), id);
+        method = QSharedPointer<Method4190124>::create();
     } break;
 // insert item case 4
 #ifdef CCZ

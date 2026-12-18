@@ -103,6 +103,7 @@
 #include "buff/buff4090121.h"
 #include "buff/buff4110220.h"
 #include "buff/buff4180121.h"
+#include "buff/buff4190124.h"
 #include "buff/buff9070124.h"
 #include "buff/buffs600.h"
 #include "buff/buffs602.h"
@@ -288,6 +289,8 @@ static bool check4090121(Ground* ground, int obj, float point);
 static bool check4110220(Ground* ground, int obj1, int obj2);
 static bool check4110220(Ground* ground, int obj, float point);
 static bool check4180121(Ground* ground, int obj, int n);
+static bool check4190124(Ground* ground, int obj, int method);
+static bool check41901242(Ground* ground, int obj, int m = 2223);
 static bool check9070124(Ground* ground, int obj, int );
 
 // CCZ
@@ -3732,6 +3735,28 @@ bool check4110220(Ground* ground, int obj, float point)
     return true;
 }
 
+bool check4190124(Ground* ground, int obj, int method)
+{
+    if (method != 4190124)
+    {
+        return false;
+    }
+    return Buff4190124(obj, obj, method).run(ground, method);
+}
+
+bool check41901242(Ground* ground, int obj, int m)
+{
+    for (QSharedPointer<Buff> pbuff : ground->buff[1][obj])
+    {
+        if (pbuff->id == 41901242)
+        {
+            qSharedPointerCast<Buff41901242>(pbuff)->run(ground, m);
+            return true;
+        }
+    }
+    return false;
+}
+
 bool check9070124(Ground* ground, int obj, int method)
 {
     if (method != 9070124)
@@ -4006,6 +4031,7 @@ bool Ground::run2223(Ground* ground, int obj1, int obj2, bool b2224, bool b113)
         check1080121(ground, obj1, obj2);
         check1091120(ground, obj1);
         check01010212(ground, obj1);
+        check41901242(ground, obj2);
 
         if (b2224)
         {
@@ -4051,6 +4077,7 @@ bool Ground::run3332(Ground* ground, int obj1, int obj2, bool b113)
         check1080121(ground, obj1, obj2);
         check1091120(ground, obj1);
         check01010212(ground, obj1);
+        check41901242(ground, obj2);
 
         checkj8(ground, obj1, obj2);
     }
@@ -4123,7 +4150,7 @@ bool Ground::run2224(Ground* ground, Item* item1, int m)
             check3091220(ground, item1->g[0]);
             check0104021(ground, item1->g[0]);
 
-            if (n == 0 && (check0070124(ground, item1->g[0], m) || check9070124(ground, item1->g[0], m)))
+            if (n == 0 && (check0070124(ground, item1->g[0], m) || check9070124(ground, item1->g[0], m) || check4190124(ground, item1->g[0], m)))
             {
                 jl = 999;
                 continue;

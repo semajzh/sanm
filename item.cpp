@@ -1771,6 +1771,19 @@ bool Item::getItem(int id, Item& item)
         item.strategys[0] = 418011;
     } break;
 
+    case 41901: {
+        unsigned char ch[] = {0xe7, 0xbe, 0xa4, 0xe5, 0xbc, 0xa0, 0xe8, 0xbe, 0xbd};
+        Logger::H().printname(ch, sizeof(ch), id);
+        item.id = id;
+        item.f[0] = 4;
+        item.g[4] = 2;
+        item.i[0] = 115 + 2.55 * 45;
+        item.i[1] =  92 + 1.49 * 45;
+        item.i[2] = 103 + 1.95 * 45;
+        item.i[3] =  87 + 2.61 * 45;
+        item.methods[0] = 4190124;
+    } break;
+
 #ifdef XYX
     case 70001: {
         unsigned char ch[] = {0xe5, 0x85, 0xac, 0xe5, 0xad, 0x99, 0xe7, 0x8f, 0xa3};

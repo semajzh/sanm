@@ -920,6 +920,11 @@ void Name::itemName(int id, Item* item)
         memcpy(item->name, ch, sizeof(ch));
     } break;
 
+    case 41901: {
+        unsigned char ch[] = {0xe7, 0xbe, 0xa4, 0xe5, 0xbc, 0xa0, 0xe8, 0xbe, 0xbd};
+        memcpy(item->name, ch, sizeof(ch));
+    } break;
+
     case 880: {
         unsigned char ch[] = {0xe8, 0x87, 0xaa, 0xe9, 0x80, 0x89, 0xe6, 0xad, 0xa6, 0xe5, 0xb0, 0x86};
         memcpy(item->name, ch, sizeof(ch));
@@ -1982,6 +1987,10 @@ void Name::methodName(int id, QSharedPointer<Method> method)
     } break;
     case 4180121: {
         unsigned char ch[] = {0xe5, 0xa4, 0xaa, 0xe5, 0xb9, 0xb3, 0xe6, 0x8e, 0x88, 0xe9, 0x81, 0x93};
+        memcpy(method->name, ch, sizeof(ch));
+    } break;
+    case 4190124: {
+        unsigned char ch[] = {0xe9, 0x9b, 0x81, 0xe9, 0x97, 0xa8, 0xe9, 0x80, 0x90, 0xe7, 0x8c, 0x8e};
         memcpy(method->name, ch, sizeof(ch));
     } break;
 // insert item method 4
@@ -3818,6 +3827,10 @@ void Name::buffName(int id, Buff* buff)
     } break;
     case 4180121: {
         unsigned char ch[] = {0xe5, 0xa4, 0xaa, 0xe5, 0xb9, 0xb3, 0xe8, 0xa6, 0x81, 0xe6, 0x9c, 0xaf};
+        memcpy(buff->name, ch, sizeof(ch));
+    } break;
+    case 41901242: {
+        unsigned char ch[] = {0xe9, 0x80, 0x90, 0xe7, 0x8c, 0x8e};
         memcpy(buff->name, ch, sizeof(ch));
     } break;
 
