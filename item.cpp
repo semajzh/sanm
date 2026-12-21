@@ -1782,6 +1782,22 @@ bool Item::getItem(int id, Item& item)
         item.i[2] = 103 + 1.95 * 45;
         item.i[3] =  87 + 2.61 * 45;
         item.methods[0] = 4190124;
+        item.strategys[0] = 419011;
+    } break;
+
+    case 41902: {
+        unsigned char ch[] = {0xe5, 0x90, 0x95, 0xe7, 0x8e, 0xb2, 0xe7, 0xbb, 0xae};
+        Logger::H().printname(ch, sizeof(ch), id);
+        item.id = id;
+        item.f[0] = 4;
+        item.f[1] = 1;
+        item.g[4] = 2;
+        item.i[0] = 109 + 2.44 * 45;
+        item.i[1] =  63 + 1.41 * 45;
+        item.i[2] =  74 + 1.61 * 45;
+        item.i[3] =  64 + 1.82 * 45;
+        item.methods[0] = 4190220;
+        item.strategys[0] = 419021;
     } break;
 
 #ifdef XYX

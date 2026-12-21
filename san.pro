@@ -280,6 +280,7 @@ SOURCES += \
         method/method4130220.cpp \
         method/method4180121.cpp \
         method/method4190124.cpp \
+        method/method4190220.cpp \
 # insert item method cpp 4
         method/method5000120.cpp \
         method/method5000220.cpp \
@@ -1038,6 +1039,7 @@ SOURCES += \
         buff/buff418011.cpp \
         buff/buff4180121.cpp \
         buff/buff4190124.cpp \
+        buff/buff4190220.cpp \
 # insert buff cpp 4
         buff/buff500001.cpp \
         buff/buff500002.cpp \
@@ -1341,6 +1343,7 @@ HEADERS += \
     method/method4130220.h \
     method/method4180121.h \
     method/method4190124.h \
+    method/method4190220.h \
 # insert item method h 4
     method/method5000120.h \
     method/method5000220.h \
@@ -2100,6 +2103,7 @@ HEADERS += \
     buff/buff418011.h \
     buff/buff4180121.h \
     buff/buff4190124.h \
+    buff/buff4190220.h \
 # insert buff h
     buff/buff500001.h \
     buff/buff500002.h \

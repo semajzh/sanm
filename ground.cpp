@@ -104,6 +104,7 @@
 #include "buff/buff4110220.h"
 #include "buff/buff4180121.h"
 #include "buff/buff4190124.h"
+#include "buff/buff4190220.h"
 #include "buff/buff9070124.h"
 #include "buff/buffs600.h"
 #include "buff/buffs602.h"
@@ -291,6 +292,7 @@ static bool check4110220(Ground* ground, int obj, float point);
 static bool check4180121(Ground* ground, int obj, int n);
 static bool check4190124(Ground* ground, int obj, int method);
 static bool check41901242(Ground* ground, int obj, int m = 2223);
+static void check4190220(Ground* ground, int obj1, int obj2);
 static bool check9070124(Ground* ground, int obj, int );
 
 // CCZ
@@ -1121,6 +1123,7 @@ int Ground::actbr(Ground* ground, Item* item1, Item* item2, int method, float po
     check3011221(ground, item1->g[0], 0);
     check4010722(ground, item1->g[0], item2->g[0]);
     check4010920(ground, item2->g[0]);
+    check4190220(ground, item1->g[0], item2->g[0]);
 
     return p;
 }
@@ -3755,6 +3758,18 @@ bool check41901242(Ground* ground, int obj, int m)
         }
     }
     return false;
+}
+
+void check4190220(Ground* ground, int obj1, int obj2)
+{
+    for (QSharedPointer<Buff> pbuff : ground->buff[4][obj1])
+    {
+        if (pbuff->id == 4190220)
+        {
+            qSharedPointerCast<Buff4190220>(pbuff)->run(ground, obj2);
+            break;
+        }
+    }
 }
 
 bool check9070124(Ground* ground, int obj, int method)
