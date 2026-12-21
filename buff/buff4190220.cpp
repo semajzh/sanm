@@ -48,14 +48,13 @@ void Buff4190220::run(Ground* ground, int obj)
         return;
     }
 
-    Item& item1 = ground->m_group[src/10].m_item[src%10];
     float point1 = Ground::pointbystar(ground, 20, src, method);
-    float point2 = Ground::addbyix(ground, point1, item1.i[0]);
-
-    QSharedPointer<Buff> buff = QSharedPointer<Buff>(new Buff41902202(src, obj, method, 1, point2 * 1000));
-    Ground::addBuff(ground, ground->buff[6][obj], buff);
-
-    i0 += Ground::addin(ground, des, 0, point2);
+    if (ground->m_group[obj/10].m_item[obj%10].h[0] > 0)
+    {
+        QSharedPointer<Buff> buff = QSharedPointer<Buff>(new Buff41902202(src, obj, method, 1, point1 * 1000));
+        Ground::addBuff(ground, ground->buff[6][obj], buff);
+    }
+    i0 += Ground::addin(ground, des, 0, point1);
 }
 
 void Buff41902202::enter(Ground* ground)
