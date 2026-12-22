@@ -14,6 +14,7 @@
 #include "buff/buff4130122.h"
 #include "buff/buff318021.h"
 #include "buff/buff418011.h"
+#include "buff/buff0190121.h"
 #include <cmath>
 #include <QSharedPointer>
 #include "log/logger.h"
@@ -81,6 +82,7 @@ void State2222::run(Ground* ground, int obj)
                 check4091221(ground, item.g[0], m);
                 check0102021(ground, item.g[0], k);
                 check3120121(ground, item.g[0]);
+                check0190121(ground, item.g[0], method->zb);
 
                 if (check1010221(ground, item.g[0], m) || check4091321(ground, item.g[0], m) || check4130122(ground, item.g[0], m))
                 {
@@ -489,4 +491,17 @@ bool State2222::check0150120(Ground* ground, int obj)
         }
     }
     return true;
+}
+
+bool State2222::check0190121(Ground* ground, int obj, bool zb)
+{
+    for (QSharedPointer<Buff> pbuff : ground->buff[1][obj])
+    {
+        if (pbuff->id == 190121)
+        {
+            QSharedPointer<Buff0190121> buff = qSharedPointerCast<Buff0190121>(pbuff);
+            return buff->run(ground, zb);
+        }
+    }
+    return false;
 }

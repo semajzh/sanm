@@ -148,6 +148,8 @@
 #include "method0170221.h"
 #include "method0180121.h"
 #include "method0180222.h"
+#include "method0190121.h"
+#include "method0190224.h"
 // insert include
 #include "method1010121.h"
 #include "method1010221.h"
@@ -1024,6 +1026,16 @@ QSharedPointer<Method> Method::getMethod(int id)
         unsigned char ch[] = {0xe7, 0xad, 0xb9, 0xe7, 0xad, 0x96, 0xe5, 0xa4, 0xba, 0xe9, 0x94, 0x8b};
         Logger::H().printname(ch, sizeof(ch), id);
         method = QSharedPointer<Method0180222>::create();
+    } break;
+    case 190121: {
+        unsigned char ch[] = {0xe9, 0x9b, 0xbe, 0xe7, 0xac, 0xbc, 0xe5, 0xb1, 0xb1, 0xe6, 0xb2, 0xb3};
+        Logger::H().printname(ch, sizeof(ch), id);
+        method = QSharedPointer<Method0190121>::create();
+    } break;
+    case 190224: {
+        unsigned char ch[] = {0xe6, 0x88, 0x98, 0xe8, 0x80, 0x8c, 0xe5, 0xbc, 0xa5, 0xe5, 0x8b, 0x87};
+        Logger::H().printname(ch, sizeof(ch), id);
+        method = QSharedPointer<Method0190224>::create();
     } break;
 // insert case
     case 1010121: {

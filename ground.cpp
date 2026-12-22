@@ -59,6 +59,8 @@
 #include "buff/buff0150221.h"
 #include "buff/buff0170121.h"
 #include "buff/buff0180121.h"
+#include "buff/buff0190121.h"
+#include "buff/buff0190224.h"
 #include "buff/buff101032.h"
 #include "buff/buff1010121.h"
 #include "buff/buff1010620.h"
@@ -217,6 +219,8 @@ static bool check0088121(Ground* ground, int obj);
 static bool check0088324(Ground* ground, int obj, Item** item2);
 static bool check0090121(Ground* ground, int obj);
 static bool check0180121(Ground* ground, int obj);
+static bool check0190121(Ground* ground, int obj, int id);
+static bool check0190224(Ground* ground, int obj, int point);
 static bool check0100120(Ground* ground, int obj1, int obj2);
 static bool check0170121(Ground* ground, int obj, float& point);
 static bool check0170121(Ground* ground, int obj);
@@ -974,6 +978,7 @@ int act(Ground* ground, Item* item1, Item* item2, int method, float& point, int 
         check3180221(ground, item2->g[0]);
     }
     check0180121(ground, item2->g[0]);
+    check0190224(ground, item2->g[0], p);
     if (bj02 > 0)
     {
         check0011721(ground, item1->g[0]);
@@ -1361,6 +1366,11 @@ int Ground::hloi(Ground* ground, Item* item1, Item* item2, int method, float poi
 
 void Ground::addBuff(Ground* ground, QVector<QSharedPointer<Buff>>& buffs, QSharedPointer<Buff> &buff)
 {
+    if (check0190121(ground, buff->des, buff->id))
+    {
+        return;
+    }
+	
     int pos = -1;
     for (int i = 0; i < buffs.size(); ++i)
     {
@@ -2713,6 +2723,31 @@ bool check0180121(Ground* ground, int obj)
         if (pbuff->id == 1801211)
         {
             pbuff->run(ground);
+            return true;
+        }
+    }
+    return false;
+}
+
+bool check0190121(Ground* ground, int obj, int id)
+{
+    for (QSharedPointer<Buff> pbuff : ground->buff[1][obj])
+    {
+        if (pbuff->id == 190121)
+        {
+            return qSharedPointerCast<Buff0190121>(pbuff)->run(ground, id);
+        }
+    }
+    return false;
+}
+
+bool check0190224(Ground* ground, int obj, int point)
+{
+    for (QSharedPointer<Buff> pbuff : ground->buff[1][obj])
+    {
+        if (pbuff->id == 1902241)
+        {
+            qSharedPointerCast<Buff01902241>(pbuff)->run(ground, point);
             return true;
         }
     }

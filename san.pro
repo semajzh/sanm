@@ -159,6 +159,8 @@ SOURCES += \
         method/method0170221.cpp \
         method/method0180121.cpp \
         method/method0180222.cpp \
+        method/method0190121.cpp \
+        method/method0190224.cpp \
 # insert method cpp
         method/method1010121.cpp \
         method/method1010221.cpp \
@@ -800,6 +802,8 @@ SOURCES += \
         buff/buff0170221.cpp \
         buff/buff0180121.cpp \
         buff/buff0180222.cpp \
+        buff/buff0190121.cpp \
+        buff/buff0190224.cpp \
         buff/buff101011.cpp \
         buff/buff101012.cpp \
         buff/buff1010121.cpp \
@@ -1222,6 +1226,8 @@ HEADERS += \
     method/method0170221.h \
     method/method0180121.h \
     method/method0180222.h \
+    method/method0190121.h \
+    method/method0190224.h \
 # insert method h
     method/method1010121.h \
     method/method1010221.h \
@@ -1864,6 +1870,8 @@ HEADERS += \
     buff/buff0170221.h \
     buff/buff0180121.h \
     buff/buff0180222.h \
+    buff/buff0190121.h \
+    buff/buff0190224.h \
     buff/buff101011.h \
     buff/buff101012.h \
     buff/buff1010121.h \

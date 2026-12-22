@@ -42,6 +42,7 @@ private:
     bool check4130122(Ground* ground, int obj, int method);
     bool check4130220(Ground* ground, int obj);
     bool check0150120(Ground* ground, int obj);
+    bool check0190121(Ground* ground, int obj, bool zb);
 };
 
 #endif // STATE2222_H

@@ -445,6 +445,9 @@ void Logger1::printcustom(Ground* , int id, QVariant p1, QVariant p2, QVariant p
         printf("[4060121] 2223\n");
     } break;
 
+    case 190121: {
+        printf("[190121] %d invalid\n", p1.toInt());
+    } break;
 
     case 9070124: {
         printf("[9070124] double\n");
