@@ -52,7 +52,8 @@ void Buff4010520::run(Ground* ground)
         b2223 = qrand() % 100 + 1 > 100 - jl;
     }
     float point1 = Ground::pointbystar(ground, 60, src, method);
-    for (int obj2 : objs)
+    const QSet<int> targets = objs;
+    for (int obj2 : targets)
     {
         if (!b401058)
         {
